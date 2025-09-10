@@ -1,0 +1,88 @@
+/* UploadPage.css */
+.upload-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #007eff;
+    border-radius: 10px;
+    box-shadow: 0 30px 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;    
+
+}
+
+.upload-container h1 {
+    text-align: center;
+    color: #ffffff;
+}
+
+.file-input {
+    display: block;
+    width: 100%;
+    padding: 15px 5px 15px 5px;
+    margin-top: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.file-input-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Hide the native file input */
+.custom-file-upload input[type="file"] {
+    display: none;
+}
+
+/* Style the label like a button */
+.custom-file-upload {
+    display: inline-block;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #007eff;
+    font-weight: bold;
+    /* border: 2px solid #000000; */
+    transition: all 0.2s ease;
+    box-shadow: 0 30px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Hover effect */
+.custom-file-upload:hover {
+    background-color: #000000;
+    color: #fff;
+    /* border: 2px solid #fff; */
+}
+
+
+.file-input:hover {
+    border-color: #000000;
+    border: 2px solid #fff;
+
+}
+.file-list {
+    margin-top: 20px;
+    border-top: 3px solid #eee;
+    padding-top: 10px;
+    list-style: none; /* remove default bullets */
+}
+
+.file-list li {
+    padding: 8px 8px 8px 30px; /* leave space for check mark */
+    color: #eee;
+    position: relative;
+}
+
+/* Add check mark before each li */
+.file-list li::before {
+    content: "✔"; /* check mark */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #eee; /* green check */
+    font-weight: bold;
+}
