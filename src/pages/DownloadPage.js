@@ -89,13 +89,20 @@ function DownloadPage() {
         );
 
       case "Valuation Report":
+        const hasValuationFields = file.company || file.valuation;
         return (
           <>
-            {file.company && <p><b>Company:</b> {file.company}</p>}
-            {file.valuation && (
-              <p>
-                <b>Valuation:</b> {file.valuation} {file.currency}
-              </p>
+            {hasValuationFields ? (
+              <>
+                {file.company && <p><b>Company:</b> {file.company}</p>}
+                {file.valuation && (
+                  <p>
+                    <b>Valuation:</b> {file.valuation} {file.currency}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p><b>Summary:</b> {file.summary}</p>
             )}
           </>
         );
