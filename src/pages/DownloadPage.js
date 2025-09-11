@@ -2,13 +2,17 @@ import { useEffect, useState } from "react";
 
 function DownloadPage() {
   const [files, setFiles] = useState([]);
-  const [openFileId, setOpenFileId] = useState(null); // ✅ track which file is expanded
+  const [openFileId, setOpenFileId] = useState(null);
 
   useEffect(() => {
     fetch("http://localhost:8000/list/")
       .then((res) => res.json())
       .then((data) => setFiles(data));
   }, []);
+
+  // Helper: format dates
+  const formatDate = (date) =>
+    date ? new Date(date).toLocaleDateString() : null;
 
   //grouping files based on doc_type
   const groupedFiles = files.reduce((acc, file) => {
@@ -25,6 +29,7 @@ function DownloadPage() {
     "Distribution Notice",
     "Valuation Report",
     "Quarterly Update",
+    "Unknown"
   ];
 
   const renderDetails = (file) => {
@@ -32,44 +37,70 @@ function DownloadPage() {
       case "Capital Call Notice":
         return (
           <>
-            <p><b>Fund:</b> {file.fund_id}</p>
-            <p><b>LP ID:</b> {file.lp_id}</p>
-            <p><b>Call Date:</b> {file.call_date}</p>
-            <p><b>Call Amount:</b> {file.call_amount} {file.currency}</p>
+            {file.fund_id && <p><b>Fund:</b> {file.fund_id}</p>}
+            {file.lp_id && <p><b>LP ID:</b> {file.lp_id}</p>}
+            {file.call_date && (
+              <p><b>Call Date:</b> {formatDate(file.call_date)}</p>
+            )}
+            {file.call_amount && (
+              <p>
+                <b>Call Amount:</b> {file.call_amount} {file.currency}
+              </p>
+            )}
           </>
         );
 
       case "Distribution Notice":
         return (
           <>
-            <p><b>Record Date:</b> {file.record_date}</p>
-            <p><b>Payment Date:</b> {file.distribution_date}</p>
-            <p><b>Total Distribution:</b> {file.distribution_amount} cents</p>
-            <p><b>Taxable Income:</b> {file.taxable_income} cents</p>
-            <p><b>Tax-Exempt Income:</b> {file.tax_exempt_income} cents</p>
-            <p><b>Capital Distribution:</b> {file.capital_distribution} cents</p>
+            {file.record_date && (
+              <p><b>Record Date:</b> {formatDate(file.record_date)}</p>
+            )}
+            {file.distribution_date && (
+              <p><b>Payment Date:</b> {formatDate(file.distribution_date)}</p>
+            )}
+            {file.distribution_amount && (
+              <p><b>Total Distribution:</b> {file.distribution_amount} cents</p>
+            )}
+            {file.taxable_income && (
+              <p><b>Taxable Income:</b> {file.taxable_income} cents</p>
+            )}
+            {file.tax_exempt_income && (
+              <p><b>Tax-Exempt Income:</b> {file.tax_exempt_income} cents</p>
+            )}
+            {file.capital_distribution && (
+              <p><b>Capital Distribution:</b> {file.capital_distribution} cents</p>
+            )}
           </>
         );
 
       case "Valuation Report":
         return (
           <>
-            <p><b>Company:</b> {file.company}</p>
-            <p><b>Valuation:</b> {file.valuation} {file.currency}</p>
+            {file.company && <p><b>Company:</b> {file.company}</p>}
+            {file.valuation && (
+              <p>
+                <b>Valuation:</b> {file.valuation} {file.currency}
+              </p>
+            )}
           </>
         );
 
       case "Quarterly Update":
         return (
           <>
-            <p><b>Quarter:</b> {file.quarter}</p>
-            <p><b>Summary:</b></p>
-            <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+            {file.quarter && <p><b>Quarter:</b> {file.quarter}</p>}
+            {file.summary && (
+              <>
+                <p><b>Summary:</b></p>
+                <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+              </>
+            )}
           </>
         );
 
       default:
-        return <pre>{JSON.stringify(file, null, 2)}</pre>;
+        return <p>No structured data extracted yet.</p>;
     }
   };
 
@@ -97,7 +128,7 @@ function DownloadPage() {
               color: "#00006a",
             }}
           >
-            {type}
+            {type === "Unknown" ? "Others" : type}
           </h2>
 
           <div
