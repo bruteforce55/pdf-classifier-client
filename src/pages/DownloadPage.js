@@ -51,25 +51,39 @@ function DownloadPage() {
         );
 
       case "Distribution Notice":
+        const hasFields =
+          file.record_date ||
+          file.distribution_date ||
+          file.distribution_amount ||
+          file.taxable_income ||
+          file.tax_exempt_income ||
+          file.capital_distribution;
+
         return (
           <>
-            {file.record_date && (
-              <p><b>Record Date:</b> {formatDate(file.record_date)}</p>
-            )}
-            {file.distribution_date && (
-              <p><b>Payment Date:</b> {formatDate(file.distribution_date)}</p>
-            )}
-            {file.distribution_amount && (
-              <p><b>Total Distribution:</b> {file.distribution_amount} cents</p>
-            )}
-            {file.taxable_income && (
-              <p><b>Taxable Income:</b> {file.taxable_income} cents</p>
-            )}
-            {file.tax_exempt_income && (
-              <p><b>Tax-Exempt Income:</b> {file.tax_exempt_income} cents</p>
-            )}
-            {file.capital_distribution && (
-              <p><b>Capital Distribution:</b> {file.capital_distribution} cents</p>
+            {hasFields ? (
+              <>
+                {file.record_date && (
+                  <p><b>Record Date:</b> {formatDate(file.record_date)}</p>
+                )}
+                {file.distribution_date && (
+                  <p><b>Payment Date:</b> {formatDate(file.distribution_date)}</p>
+                )}
+                {file.distribution_amount && (
+                  <p><b>Total Distribution:</b> {file.distribution_amount} cents</p>
+                )}
+                {file.taxable_income && (
+                  <p><b>Taxable Income:</b> {file.taxable_income} cents</p>
+                )}
+                {file.tax_exempt_income && (
+                  <p><b>Tax-Exempt Income:</b> {file.tax_exempt_income} cents</p>
+                )}
+                {file.capital_distribution && (
+                  <p><b>Capital Distribution:</b> {file.capital_distribution} cents</p>
+                )}
+              </>
+            ) : (
+              <p><b>Summary:</b> {file.summary}</p>
             )}
           </>
         );
