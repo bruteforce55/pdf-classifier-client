@@ -10,7 +10,7 @@ function DownloadPage() {
       .then((data) => setFiles(data));
   }, []);
 
-  // Group files by doc_type
+  //grouping files based on doc_type
   const groupedFiles = files.reduce((acc, file) => {
     if (!acc[file.doc_type]) {
       acc[file.doc_type] = [];
@@ -19,13 +19,60 @@ function DownloadPage() {
     return acc;
   }, {});
 
-  // Define the order of doc types
+  // Defining the order of doc types
   const docTypeOrder = [
     "Capital Call Notice",
     "Distribution Notice",
     "Valuation Report",
     "Quarterly Update",
   ];
+
+  const renderDetails = (file) => {
+    switch (file.doc_type) {
+      case "Capital Call Notice":
+        return (
+          <>
+            <p><b>Fund:</b> {file.fund_id}</p>
+            <p><b>LP ID:</b> {file.lp_id}</p>
+            <p><b>Call Date:</b> {file.call_date}</p>
+            <p><b>Call Amount:</b> {file.call_amount} {file.currency}</p>
+          </>
+        );
+
+      case "Distribution Notice":
+        return (
+          <>
+            <p><b>Record Date:</b> {file.record_date}</p>
+            <p><b>Payment Date:</b> {file.distribution_date}</p>
+            <p><b>Total Distribution:</b> {file.distribution_amount} cents</p>
+            <p><b>Taxable Income:</b> {file.taxable_income} cents</p>
+            <p><b>Tax-Exempt Income:</b> {file.tax_exempt_income} cents</p>
+            <p><b>Capital Distribution:</b> {file.capital_distribution} cents</p>
+          </>
+        );
+
+      case "Valuation Report":
+        return (
+          <>
+            <p><b>Company:</b> {file.company}</p>
+            <p><b>Valuation:</b> {file.valuation} {file.currency}</p>
+          </>
+        );
+
+      case "Quarterly Update":
+        return (
+          <>
+            <p><b>Quarter:</b> {file.quarter}</p>
+            <p><b>Summary:</b></p>
+            <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+          </>
+        );
+
+      default:
+        return <pre>{JSON.stringify(file, null, 2)}</pre>;
+    }
+  };
+
 
   return (
     <div className="p-6">
@@ -126,7 +173,7 @@ function DownloadPage() {
                           color: "#000",
                         }}
                       >
-                        {JSON.stringify(file, null, 2)}
+                        {renderDetails(file)}
                       </div>
                     )}
                   </li>
