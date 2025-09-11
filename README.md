@@ -20,15 +20,15 @@ React UI → two pages showing upload block and list page (switchable using a to
 ```bash
 git clone https://github.com/bruteforce55/pdf-classifier-client.git
 ```
-2. Move to the project directory
+### 2. Move to the project directory
 ```bash
 cd pdf-classifier-client
 ```
-3. Install dependencies
+### 3. Install dependencies
 ```bash
 npm install
 ```
-4. Run the development server
+### 4. Run the development server
 ```bash
 npm run dev
 ```
