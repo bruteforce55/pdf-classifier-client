@@ -108,14 +108,26 @@ function DownloadPage() {
         );
 
       case "Quarterly Update":
+        const hasQuarterlyFields = file.quarter;
         return (
           <>
-            {file.quarter && <p><b>Quarter:</b> {file.quarter}</p>}
-            {file.summary && (
+            {hasQuarterlyFields ? (
               <>
-                <p><b>Summary:</b></p>
-                <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+                {file.quarter && <p><b>Quarter:</b> {file.quarter}</p>}
+                {file.summary && (
+                  <>
+                    <p><b>Summary:</b></p>
+                    <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+                  </>
+                )}
               </>
+            ) : (
+              file.summary && (
+                <>
+                  <p><b>Summary:</b></p>
+                  <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+                </>
+              )
             )}
           </>
         );
