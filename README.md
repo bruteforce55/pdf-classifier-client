@@ -12,6 +12,29 @@ This is the frontend implementation for the PDF Classifier technical task using 
 
 React UI → two pages showing upload block and list page (switchable using a togle button).
 
+---
+## Architecture
+```
+pdf-classifier-client/
+│── public/ # Static assets (favicon, index.html, etc.)
+│── src/
+│ ├── components/
+│ │ └── ToggleNav.js # Navigation toggle component
+│ │
+│ ├── pages/
+│ │ ├── DownloadPage.js # Page for listing & downloading PDFs
+│ │ ├── UploadPage.js # Page for uploading PDFs
+│ │ └── UploadPage.css # Styles for UploadPage
+│ │
+│ ├── App.js # Root React component
+│ ├── App.css # Global styles
+│ ├── index.js # Entry point for React
+│ └── ... # Other default React files (setupTests.js, reportWebVitals.js, etc.)
+│
+└── package.json # Project dependencies & scripts
+```
+---
+
 
 ## Getting Started
 
