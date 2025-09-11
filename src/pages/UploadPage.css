@@ -1,4 +1,3 @@
-/* UploadPage.css */
 .upload-container {
     max-width: 500px;
     margin: 50px auto;
@@ -30,12 +29,10 @@
     margin-top: 20px;
 }
 
-/* Hide the native file input */
 .custom-file-upload input[type="file"] {
     display: none;
 }
 
-/* Style the label like a button */
 .custom-file-upload {
     display: inline-block;
     padding: 12px 25px;
@@ -44,17 +41,14 @@
     background-color: #fff;
     color: #007eff;
     font-weight: bold;
-    /* border: 2px solid #000000; */
     transition: all 0.2s ease;
     box-shadow: 0 30px 10px rgba(0, 0, 0, 0.1);
 
 }
 
-/* Hover effect */
 .custom-file-upload:hover {
     background-color: #000000;
     color: #fff;
-    /* border: 2px solid #fff; */
 }
 
 
@@ -67,22 +61,22 @@
     margin-top: 20px;
     border-top: 3px solid #eee;
     padding-top: 10px;
-    list-style: none; /* remove default bullets */
+    list-style: none;
 }
 
 .file-list li {
-    padding: 8px 8px 8px 30px; /* leave space for check mark */
+    padding: 8px 8px 8px 30px;
     color: #eee;
     position: relative;
 }
 
-/* Add check mark before each li */
+
 .file-list li::before {
-    content: "✔"; /* check mark */
+    content: "✔"; 
     position: absolute;
     left: 0;
     top: 50%;
     transform: translateY(-50%);
-    color: #eee; /* green check */
+    color: #eee;
     font-weight: bold;
 }

@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import UploadPage from "./pages/UploadPage";
 import DownloadPage from "./pages/DownloadPage";
-import ToggleNav from "./components/ToggleNav"; // if you move it to a separate file
+import ToggleNav from "./components/ToggleNav";
 
 function App() {
   return (

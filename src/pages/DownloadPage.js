@@ -10,11 +10,9 @@ function DownloadPage() {
       .then((data) => setFiles(data));
   }, []);
 
-  // Helper: format dates
   const formatDate = (date) =>
     date ? new Date(date).toLocaleDateString() : null;
 
-  //grouping files based on doc_type
   const groupedFiles = files.reduce((acc, file) => {
     if (!acc[file.doc_type]) {
       acc[file.doc_type] = [];
@@ -23,7 +21,6 @@ function DownloadPage() {
     return acc;
   }, {});
 
-  // Defining the order of doc types
   const docTypeOrder = [
     "Capital Call Notice",
     "Distribution Notice",
@@ -145,8 +142,8 @@ function DownloadPage() {
           </>
         );
 
-      default: // Unknown & fallback
-            const hasUnknownFields = false; // always fallback
+      default:
+            const hasUnknownFields = false;
             return (
               <>
                 {hasUnknownFields ? null : file.summary ? (
