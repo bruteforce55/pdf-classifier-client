@@ -35,17 +35,30 @@ function DownloadPage() {
   const renderDetails = (file) => {
     switch (file.doc_type) {
       case "Capital Call Notice":
+        const hasCapitalFields =
+          file.fund_id || file.lp_id || file.call_date || file.call_amount;
         return (
           <>
-            {file.fund_id && <p><b>Fund:</b> {file.fund_id}</p>}
-            {file.lp_id && <p><b>LP ID:</b> {file.lp_id}</p>}
-            {file.call_date && (
-              <p><b>Call Date:</b> {formatDate(file.call_date)}</p>
-            )}
-            {file.call_amount && (
-              <p>
-                <b>Call Amount:</b> {file.call_amount} {file.currency}
-              </p>
+            {hasCapitalFields ? (
+              <>
+                {file.fund_id && <p><b>Fund:</b> {file.fund_id}</p>}
+                {file.lp_id && <p><b>LP ID:</b> {file.lp_id}</p>}
+                {file.call_date && (
+                  <p><b>Call Date:</b> {formatDate(file.call_date)}</p>
+                )}
+                {file.call_amount && (
+                  <p>
+                    <b>Call Amount:</b> {file.call_amount} {file.currency}
+                  </p>
+                )}
+              </>
+            ) : (
+              file.summary && (
+                <>
+                  <p><b>Summary:</b></p>
+                  <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+                </>
+              )
             )}
           </>
         );
@@ -132,10 +145,22 @@ function DownloadPage() {
           </>
         );
 
-      default:
-        return <p>No structured data extracted yet.</p>;
-    }
-  };
+      default: // Unknown & fallback
+            const hasUnknownFields = false; // always fallback
+            return (
+              <>
+                {hasUnknownFields ? null : file.summary ? (
+                  <>
+                    <p><b>Summary:</b></p>
+                    <pre style={{ whiteSpace: "pre-wrap" }}>{file.summary}</pre>
+                  </>
+                ) : (
+                  <p>No structured data extracted yet.</p>
+                )}
+              </>
+            );
+        }
+      };
 
 
   return (
